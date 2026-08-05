@@ -351,6 +351,8 @@ a { color: inherit; }
   display: grid;
   place-items: center;
   overflow: clip;
+  padding-top: var(--header-h, 0px);
+  padding-bottom: var(--marquee-h, 0px);
 }
 .hero__checker {
   position: absolute;
@@ -364,20 +366,29 @@ a { color: inherit; }
   from { background-position: 0 0; }
   to   { background-position: 100vw 0; }
 }
+/* Ogni riga viene portata a filo dei due bordi da adattaTitolo():
+   il corpo lo calcola il JS, il clamp qui sotto è il ripiego senza JS. */
 .hero__title {
   position: relative;
   z-index: 2;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
   font-family: var(--serif);
   font-weight: 400;
   text-align: center;
   color: var(--mosto);
   font-size: clamp(4rem, 17.5vw, 17rem);
-  line-height: 0.82;
-  letter-spacing: -0.015em;
-  padding: 0.2em 0.1em;
+  line-height: 0.75;
 }
-.hero__line { display: block; overflow: clip; padding: 0.04em 0; }
-.hero__word { display: inline-block; }
+.hero__line { display: block; }
+.hero__word {
+  display: inline-block;
+  white-space: nowrap;
+  overflow: clip;        /* maschera aderente: i caratteri salgono da sotto la linea di base */
+  padding-top: 0.2em;    /* aria per le maiuscole, senza aprire la maschera in basso */
+  margin-top: -0.2em;
+}
 .hero__badge {
   position: absolute;
   z-index: 3;

@@ -56,6 +56,102 @@ const splitCaratteri = (el) => {
   return el.querySelectorAll('.char');
 };
 
+/* ── Titolo hero a tutto schermo ─────────────────────
+   Ogni riga viene tirata fino ai due bordi: il corpo
+   nasce dalla misura, non da un valore scelto a mano.
+   Su schermi stretti la frase si spezza in tre righe,
+   altrimenti "SALITA" da sola resterebbe minuscola. */
+const RIGHE_LARGO = ['VINO IN', 'SALITA'];
+const RIGHE_STRETTO = ['VINO', 'IN', 'SALITA'];
+let composizioneTitolo = '';
+
+const componiTitolo = () => {
+  const titolo = document.querySelector('.hero__title');
+  if (!titolo) return false;
+  const righe = window.innerWidth < 760 ? RIGHE_STRETTO : RIGHE_LARGO;
+  const chiave = righe.join('|');
+  if (chiave === composizioneTitolo) return false;
+  composizioneTitolo = chiave;
+  titolo.innerHTML = righe.map((riga) =>
+    `<span class="hero__line" aria-hidden="true"><span class="hero__word">${riga}</span></span>`
+  ).join('');
+  titolo.querySelectorAll('.hero__word').forEach((parola) => splitCaratteri(parola));
+  return true;
+};
+
+const LH = 0.75;        /* interlinea minima: più stretta e le maiuscole si toccano */
+const GAP_MAX = 0.3;    /* quanto può respirare il blocco prima di sfaldarsi */
+
+const adattaTitolo = () => {
+  const hero = document.querySelector('.hero');
+  const titolo = document.querySelector('.hero__title');
+  if (!hero || !titolo) return;
+  const linee = [...titolo.querySelectorAll('.hero__line')];
+  if (!linee.length) return;
+
+  /* fascia in fondo e logo in alto restano fuori dal conto dell'altezza */
+  const marquee = hero.querySelector('.marquee--hero');
+  const header = document.querySelector('.header');
+  const altezzaMarquee = marquee ? marquee.offsetHeight : 0;
+  const altezzaHeader = header ? header.offsetHeight : 0;
+  hero.style.setProperty('--marquee-h', `${altezzaMarquee}px`);
+  hero.style.setProperty('--header-h', `${altezzaHeader}px`);
+
+  const larghezza = titolo.clientWidth;
+  const disponibile = window.innerHeight - altezzaMarquee - altezzaHeader;
+  if (!larghezza || disponibile <= 0) return;
+
+  /* misura a corpo 100 e spaziatura azzerata: quanto è larga ogni riga "al naturale" */
+  const parole = linee.map((linea) => linea.querySelector('.hero__word'));
+  if (parole.some((parola) => !parola)) return;
+  linee.forEach((linea) => { linea.style.fontSize = '100px'; linea.style.lineHeight = LH; });
+  parole.forEach((parola) => { parola.style.letterSpacing = '0px'; parola.style.marginRight = '0px'; });
+  const naturali = parole.map((parola) => parola.getBoundingClientRect().width);
+  if (naturali.some((n) => !n)) return;
+
+  /* il corpo è il minore fra "riempie l'altezza" e "la riga più lunga tocca i bordi" */
+  const perAltezza = disponibile / (linee.length * LH);
+  const perLarghezza = Math.min(...naturali.map((n) => (100 * larghezza) / n));
+  const corpo = Math.min(perAltezza, perLarghezza);
+
+  /* quel che avanza in altezza diventa interlinea, entro un limite */
+  const avanzo = disponibile - linee.length * LH * corpo;
+  titolo.style.gap = linee.length > 1
+    ? `${Math.max(0, Math.min(avanzo / (linee.length - 1), GAP_MAX * corpo))}px`
+    : '0px';
+
+  /* ogni riga arriva a filo dei bordi allargando (o stringendo) la spaziatura,
+     senza deformare le lettere; il margine negativo toglie il vuoto finale */
+  linee.forEach((linea, i) => {
+    linea.style.fontSize = `${corpo}px`;
+    const parola = parole[i];
+    const naturale = naturali[i] * (corpo / 100);
+    /* gli spazi da distribuire sono quelli *fra* le lettere: uno in meno del totale */
+    const caratteri = parola.textContent.length || 1;
+    const passo = (larghezza - naturale) / Math.max(1, caratteri - 1);
+    parola.style.letterSpacing = `${passo}px`;
+    parola.style.marginRight = `${-passo}px`;
+  });
+};
+
+const gestisciTitolo = () => {
+  componiTitolo();
+  adattaTitolo();
+  if (document.fonts) document.fonts.ready.then(adattaTitolo);
+
+  let attesa;
+  window.addEventListener('resize', () => {
+    clearTimeout(attesa);
+    attesa = setTimeout(() => {
+      const ricomposto = componiTitolo();
+      adattaTitolo();
+      /* dopo una ricomposizione i caratteri sono nuovi: già a posto, senza rigiocare l'entrata */
+      if (ricomposto && !RIDOTTO) gsap.set('.hero__word .char', { yPercent: 0 });
+      if (typeof ScrollTrigger !== 'undefined') ScrollTrigger.refresh();
+    }, 160);
+  });
+};
+
 /* ── Effetti scroll ──────────────────────────────── */
 const effettiScroll = () => {
   /* Kicker e blocchi semplici: fade-up corto (più fade che slide) */
@@ -106,7 +202,6 @@ const effettiScroll = () => {
   });
 
   /* Titolo hero: entra al load, poi esce con parallax */
-  document.querySelectorAll('.hero__word').forEach((el) => splitCaratteri(el));
   gsap.fromTo('.hero__word .char',
     { yPercent: 115 },
     { yPercent: 0, stagger: 0.032, duration: 0.9, ease: 'expo.out', delay: 0.2 });
@@ -293,9 +388,11 @@ if (RIDOTTO) {
   /* niente scrub né split: contenuto visibile subito */
   document.querySelectorAll('[data-reveal], [data-split-words], [data-split-chars]')
     .forEach((el) => { el.style.opacity = 1; });
+  gestisciTitolo();
   if (!QA) gestisciPopup();
   gestisciNav();
 } else {
+  gestisciTitolo();
   effettiScroll();
   tiltVini();
   gestisciPopup();
