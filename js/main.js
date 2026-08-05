@@ -134,10 +134,49 @@ const adattaTitolo = () => {
   });
 };
 
+/* ── Bollo rotante ───────────────────────────────────
+   Il testo deve chiudere il giro esatto: più corto lascia
+   un vuoto, più lungo si accavalla su sé stesso. Misuro
+   il cerchio e ricavo il corpo, invece di indovinarlo. */
+const GIRO_LARGO = 'CANTINA TONIOLLI · VAL DI CEMBRA · CANTINA TONIOLLI · VAL DI CEMBRA · ';
+const GIRO_STRETTO = 'CANTINA TONIOLLI · VAL DI CEMBRA · ';
+
+const BORDO_TESTO = 90;   /* dove deve arrivare il testo, sul raggio di 100 del bollo */
+const cerchioGuida = (r) =>
+  `M 100,100 m -${r},0 a ${r},${r} 0 1,1 ${r * 2},0 a ${r},${r} 0 1,1 -${r * 2},0`;
+
+const adattaBadge = () => {
+  const percorso = document.getElementById('badgeCircle');
+  const testo = document.querySelector('.hero__badge-ring text');
+  const tratto = testo ? testo.querySelector('textPath') : null;
+  if (!percorso || !testo || !tratto) return;
+
+  /* su un bollo piccolo due giri di scritta diventano illeggibili */
+  const frase = window.innerWidth < 760 ? GIRO_STRETTO : GIRO_LARGO;
+  if (tratto.textContent !== frase) tratto.textContent = frase;
+
+  /* il corpo esce dalla circonferenza, e il raggio si sposta finché il testo
+     arriva a filo: bastano poche passate perché i due valori si assestino */
+  let raggio = 72;
+  for (let passata = 0; passata < 4; passata += 1) {
+    percorso.setAttribute('d', cerchioGuida(raggio));
+    const giro = percorso.getTotalLength();
+    testo.style.fontSize = '20px';
+    const naturale = testo.getComputedTextLength();
+    if (!giro || !naturale) return;
+    testo.style.fontSize = `${(20 * giro) / naturale}px`;
+
+    const arrivo = testo.getBBox().width / 2;
+    if (Math.abs(arrivo - BORDO_TESTO) < 0.5) break;
+    raggio = Math.max(40, Math.min(86, raggio + (BORDO_TESTO - arrivo)));
+  }
+};
+
 const gestisciTitolo = () => {
   componiTitolo();
   adattaTitolo();
-  if (document.fonts) document.fonts.ready.then(adattaTitolo);
+  adattaBadge();
+  if (document.fonts) document.fonts.ready.then(() => { adattaTitolo(); adattaBadge(); });
 
   let attesa;
   window.addEventListener('resize', () => {
@@ -145,6 +184,7 @@ const gestisciTitolo = () => {
     attesa = setTimeout(() => {
       const ricomposto = componiTitolo();
       adattaTitolo();
+      adattaBadge();
       /* dopo una ricomposizione i caratteri sono nuovi: già a posto, senza rigiocare l'entrata */
       if (ricomposto && !RIDOTTO) gsap.set('.hero__word .char', { yPercent: 0 });
       if (typeof ScrollTrigger !== 'undefined') ScrollTrigger.refresh();

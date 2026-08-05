@@ -395,7 +395,7 @@ a { color: inherit; }
   top: 41%;
   left: 63%;
   translate: -50% -50%;
-  width: clamp(120px, 14vw, 190px);
+  width: clamp(140px, 14vw, 190px);
   aspect-ratio: 1;
   display: grid;
   place-items: center;
@@ -410,16 +410,20 @@ a { color: inherit; }
   .hero__badge:hover { transform: scale(1.08) rotate(6deg); }
 }
 .hero__badge:active { transform: scale(0.97); }
+/* width/height espliciti: su un elemento replaced come l'SVG
+   il solo inset non detta la dimensione e il cerchio si scentra */
 .hero__badge-ring {
   position: absolute;
-  inset: 6%;
+  inset: 0;
+  width: 100%;
+  height: 100%;
   animation: badge-spin 14s linear infinite;
 }
 .hero__badge-ring text {
   font-family: var(--sans);
   font-weight: 600;
-  font-size: 15.5px;
-  letter-spacing: 0.18em;
+  font-size: 13px;          /* ripiego: adattaBadge() lo calcola sul giro esatto */
+  letter-spacing: 0.06em;
   fill: var(--mosto);
 }
 @keyframes badge-spin {
