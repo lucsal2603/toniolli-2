@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Cantina Toniolli — Vino in salita · Val di Cembra</title>
+  <meta name="description" content="Concept di design non ufficiale per Cantina Toniolli: spumanti e vini di montagna in Val di Cembra, Trentino.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='16' height='16' fill='%23C55329'/%3E%3Crect x='16' width='16' height='16' fill='%23C98FC9'/%3E%3Crect y='16' width='16' height='16' fill='%23C98FC9'/%3E%3Crect x='16' y='16' width='16' height='16' fill='%23C55329'/%3E%3C/svg%3E">
+  <meta name="theme-color" content="#C55329">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <a class="skip-link" href="#top">Salta al contenuto</a>
+
+  <!-- ══════════ POPUP AVVISO ══════════ -->
+  <div class="popup" id="popup" role="dialog" aria-modal="true" aria-labelledby="popupTitle" hidden>
+    <div class="popup__bg" data-popup-close></div>
+    <div class="popup__frame">
+      <div class="popup__card">
+        <div class="popup__topbar" aria-hidden="true"></div>
+        <div class="popup__body">
+          <figure class="popup__sticker" aria-hidden="true">
+            <img src="assets/img/bott-trentodoc.png" alt="" width="606" height="1500">
+          </figure>
+          <div class="popup__text">
+            <h2 class="popup__title" id="popupTitle">AVVISO!</h2>
+            <p>Attenzione: i contenuti di questa pagina possono provocare una sete improvvisa e il desiderio irrefrenabile di salire in Val di Cembra.</p>
+            <p>Effetti collaterali frequenti: acquolina, fissazione per i muretti a secco, telefonate fuori orario per prenotare una degustazione, bagagliai insolitamente pieni di bottiglie.</p>
+          </div>
+        </div>
+        <div class="popup__actions">
+          <button class="btn btn--solid" type="button" data-popup-close>HO CAPITO</button>
+          <a class="btn btn--ghost" href="#vini" data-popup-close>PORTAMI AI VINI</a>
+        </div>
+        <p class="popup__fine">Da leggere con un calice in mano. Bere responsabilmente resta un ottimo consiglio.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════ HEADER ══════════ -->
+  <header class="header">
+    <a class="header__logo" href="#top" aria-label="Cantina Toniolli — torna su">toniolli<span>.</span></a>
+    <button class="header__burger" id="navToggle" type="button" aria-label="Apri il menu" aria-expanded="false" aria-controls="fullnav">
+      <span></span><span></span><span></span>
+    </button>
+  </header>
+
+  <!-- ══════════ NAV FULLSCREEN ══════════ -->
+  <nav class="fullnav" id="fullnav" aria-label="Navigazione principale" hidden>
+    <ul class="fullnav__list">
+      <li><a href="#top" data-nav-close>Casa</a></li>
+      <li><a href="#storia" data-nav-close>Chi siamo</a></li>
+      <li><a href="#vini" data-nav-close>I vini</a></li>
+      <li><a href="#valle" data-nav-close>La valle</a></li>
+      <li><a href="#contatti" data-nav-close>Contatti</a></li>
+    </ul>
+    <p class="fullnav__foot">Val di Cembra · Trentino · dal cuore dei terrazzamenti</p>
+  </nav>
+
+  <main id="top">
+
+    <!-- ══════════ HERO ══════════ -->
+    <section class="hero" aria-label="Cantina Toniolli — vino in salita">
+      <div class="hero__checker" aria-hidden="true"></div>
+      <h1 class="hero__title">
+        <span class="hero__line"><span class="hero__word" data-split-chars>VINO</span></span>
+        <span class="hero__line"><span class="hero__word" data-split-chars>IN&nbsp;SALITA</span></span>
+      </h1>
+      <a class="hero__badge" href="#vini" aria-label="Scorri fino ai vini">
+        <svg class="hero__badge-ring" viewBox="0 0 200 200" aria-hidden="true">
+          <defs><path id="badgeCircle" d="M 100,100 m -76,0 a 76,76 0 1,1 152,0 a 76,76 0 1,1 -152,0"></path></defs>
+          <text><textPath href="#badgeCircle">CANTINA TONIOLLI · VAL DI CEMBRA · CANTINA TONIOLLI · VAL DI CEMBRA ·</textPath></text>
+        </svg>
+        <span class="hero__badge-arrow" aria-hidden="true">▼</span>
+      </a>
+      <div class="marquee marquee--hero" data-marquee-speed="1" aria-hidden="true">
+        <div class="marquee__track">
+          <span>MÜLLER THURGAU — SCHIAVA — PINOT NERO — TRENTODOC — TERRAZZAMENTI — MURETTI A SECCO — VAL DI CEMBRA — </span><span>MÜLLER THURGAU — SCHIAVA — PINOT NERO — TRENTODOC — TERRAZZAMENTI — MURETTI A SECCO — VAL DI CEMBRA — </span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════ INTRO ══════════ -->
+    <section class="intro" id="storia">
+      <p class="intro__kicker" data-reveal>PER CHI HA SETE DI MONTAGNA</p>
+      <p class="intro__copy" data-split-words>Siamo Stefano e Tomaso. La nostra cantina di famiglia sta in Val di Cembra, Trentino: un paesaggio di terrazzamenti e muretti a secco riconosciuto Paesaggio Rurale Storico d’Italia. Qui la vigna non si stende: si arrampica. E noi le andiamo dietro, filare dopo filare, per portare nel calice i profumi veri della montagna.</p>
+      <figure class="intro__polaroid intro__polaroid--left" data-parallax="-8" aria-hidden="true">
+        <img src="assets/img/foto06.jpg" alt="" width="1280" height="1920" loading="lazy">
+      </figure>
+      <figure class="intro__polaroid intro__polaroid--right" data-parallax="10" aria-hidden="true">
+        <img src="assets/img/mg0687.jpg" alt="" width="1280" height="1920" loading="lazy">
+      </figure>
+    </section>
+
+    <!-- ══════════ VINI ══════════ -->
+    <section class="wines" id="vini">
+      <header class="wines__head">
+        <p class="wines__kicker" data-reveal>QUELLO CHE CI RIESCE</p>
+        <h2 class="wines__title">
+          <span data-split-chars class="wines__title-big">DANNATAMENTE</span>
+          <span class="wines__title-script">bene</span>
+        </h2>
+        <p class="wines__sub" data-split-words>Quattro vini, quattro baiti: a ogni etichetta dedichiamo il piccolo edificio di vigna che veglia sul suo vitigno, tra i terrazzamenti di famiglia.</p>
+      </header>
+
+      <article class="wine wine--muller">
+        <div class="wine__text">
+          <p class="wine__type" data-reveal>TRENTINO DOC · IL BIANCO</p>
+          <h3 class="wine__name" data-split-chars>MÜLLER<br>THURGAU</h3>
+          <p class="wine__desc" data-reveal>Il bianco di casa in Val di Cembra: profumato, dritto, affilato come l’aria del mattino tra i filari. Se la montagna fosse un sorso, sarebbe questo.</p>
+          <a class="btn btn--wine" href="#contatti">PRENOTA UN ASSAGGIO</a>
+        </div>
+        <div class="wine__visual" data-tilt>
+          <div class="wine__panel" aria-hidden="true"></div>
+          <img class="wine__bottle" src="assets/img/bott-muller.png" alt="Bottiglia di Müller Thurgau Toniolli" width="606" height="1500" loading="lazy">
+        </div>
+      </article>
+
+      <article class="wine wine--schiava">
+        <div class="wine__text">
+          <p class="wine__type" data-reveal>LA TRADIZIONE · IL ROSSO GENTILE</p>
+          <h3 class="wine__name" data-split-chars>SCHIAVA</h3>
+          <p class="wine__desc" data-reveal>Leggera di corpo, mica di carattere. Il rosso gentile della tradizione: si beve fresco, accompagna tutto e non alza mai la voce.</p>
+          <a class="btn btn--wine" href="#contatti">PRENOTA UN ASSAGGIO</a>
+        </div>
+        <div class="wine__visual" data-tilt>
+          <div class="wine__panel" aria-hidden="true"></div>
+          <img class="wine__bottle" src="assets/img/bott-schiava.png" alt="Bottiglia di Schiava Toniolli" width="606" height="1500" loading="lazy">
+        </div>
+      </article>
+
+      <article class="wine wine--pinot">
+        <div class="wine__text">
+          <p class="wine__type" data-reveal>LA SFIDA · IL ROSSO</p>
+          <h3 class="wine__name" data-split-chars>PINOT<br>NERO</h3>
+          <p class="wine__desc" data-reveal>Elegante e permaloso, come ogni Pinot Nero che si rispetti. Tra queste pendenze e questi sbalzi termici, però, trova finalmente qualcuno testardo quanto lui.</p>
+          <a class="btn btn--wine" href="#contatti">PRENOTA UN ASSAGGIO</a>
+        </div>
+        <div class="wine__visual" data-tilt>
+          <div class="wine__panel" aria-hidden="true"></div>
+          <img class="wine__bottle" src="assets/img/bott-pinotnero.png" alt="Bottiglia di Pinot Nero Toniolli" width="606" height="1500" loading="lazy">
+        </div>
+      </article>
+
+      <article class="wine wine--trentodoc">
+        <div class="wine__text">
+          <p class="wine__type" data-reveal>METODO CLASSICO · LE BOLLICINE</p>
+          <h3 class="wine__name" data-split-chars>TRENTODOC</h3>
+          <p class="wine__desc" data-reveal>Bollicine di montagna, affinate con la calma di chi ragiona a passo di vigna. Si stappa, e non serve aggiungere altro.</p>
+          <a class="btn btn--wine" href="#contatti">PRENOTA UN ASSAGGIO</a>
+        </div>
+        <div class="wine__visual" data-tilt>
+          <div class="wine__panel" aria-hidden="true"></div>
+          <img class="wine__bottle" src="assets/img/bott-trentodoc.png" alt="Bottiglia di Trentodoc Toniolli" width="606" height="1500" loading="lazy">
+        </div>
+      </article>
+
+    </section>
+
+    <!-- ══════════ MARQUEE IRONICI ══════════ -->
+    <section class="flops" aria-labelledby="flopsTitle">
+      <h2 class="flops__title" id="flopsTitle" data-split-words>E quello che invece ci riesce… ehm… malissimo</h2>
+      <div class="flops__rows">
+        <div class="marquee flops__row flops__row--ocra" data-marquee-speed="1">
+          <div class="marquee__track"><span>Annacquare il vino · Stare fermi · Dire di no a un assaggio · </span><span>Annacquare il vino · Stare fermi · Dire di no a un assaggio · </span></div>
+        </div>
+        <div class="marquee flops__row flops__row--rosa" data-marquee-speed="-1">
+          <div class="marquee__track"><span>La pianura · Le mezze misure · Andare a letto presto in vendemmia · </span><span>La pianura · Le mezze misure · Andare a letto presto in vendemmia · </span></div>
+        </div>
+        <div class="marquee flops__row flops__row--cielo" data-marquee-speed="1">
+          <div class="marquee__track"><span>Fare le cose in fretta · I pendii dolci · Vendere l’ultima bottiglia della riserva · </span><span>Fare le cose in fretta · I pendii dolci · Vendere l’ultima bottiglia della riserva · </span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════ ALBUM (scritta dietro + foto alternate) ══════════ -->
+    <section class="album" id="album" aria-labelledby="albumTitle">
+      <h2 class="sr-only" id="albumTitle">L’album della cantina</h2>
+      <div class="album__word" aria-hidden="true"><span>SALUTE!</span></div>
+      <figure class="album__panel album__panel--left">
+        <div class="album__frame">
+          <img src="assets/img/copertina.jpg" alt="Terrazzamenti vitati della Val di Cembra al sole" width="1920" height="1280" loading="lazy">
+        </div>
+        <figcaption>I terrazzamenti</figcaption>
+      </figure>
+      <figure class="album__panel album__panel--right">
+        <div class="album__frame">
+          <img src="assets/img/ton5.jpg" alt="Due viticoltori tra i filari, accanto a un muretto in pietra" width="1280" height="1920" loading="lazy">
+        </div>
+        <figcaption>In vigna</figcaption>
+      </figure>
+      <figure class="album__panel album__panel--left">
+        <div class="album__frame">
+          <img src="assets/img/mg0687.jpg" alt="Foglie di vite in controluce" width="1280" height="1920" loading="lazy">
+        </div>
+        <figcaption>La vite, da vicino</figcaption>
+      </figure>
+      <figure class="album__panel album__panel--right">
+        <div class="album__frame">
+          <img src="assets/img/img9216.jpg" alt="I vigneti della valle nella luce del tramonto" width="1920" height="1280" loading="lazy">
+        </div>
+        <figcaption>La valle, verso sera</figcaption>
+      </figure>
+    </section>
+
+    <!-- ══════════ LA VALLE ══════════ -->
+    <section class="valley" id="valle">
+      <div class="marquee marquee--images" data-marquee-speed="1" aria-label="Fotografie della Val di Cembra e dei vigneti Toniolli">
+        <div class="marquee__track">
+          <figure><img src="assets/img/valle01.jpg" alt="Terrazzamenti vitati in Val di Cembra" width="1920" height="1280" loading="lazy"></figure>
+          <figure><img src="assets/img/foto01.jpg" alt="Vigneti su terrazzamenti con muretti a secco" width="1920" height="1280" loading="lazy"></figure>
+          <figure><img src="assets/img/ton4.jpg" alt="Filari di vite sopra la valle" width="1920" height="1280" loading="lazy"></figure>
+          <figure><img src="assets/img/valle02.jpg" alt="La Val di Cembra vista dai vigneti" width="1920" height="1280" loading="lazy"></figure>
+          <figure><img src="assets/img/img9216.jpg" alt="Vigneti al tramonto in Val di Cembra" width="1920" height="1280" loading="lazy"></figure>
+          <figure><img src="assets/img/foto03.jpg" alt="Lavoro tra i filari dei terrazzamenti" width="1920" height="1279" loading="lazy"></figure>
+          <figure aria-hidden="true"><img src="assets/img/valle01.jpg" alt="" width="1920" height="1280" loading="lazy"></figure>
+          <figure aria-hidden="true"><img src="assets/img/foto01.jpg" alt="" width="1920" height="1280" loading="lazy"></figure>
+          <figure aria-hidden="true"><img src="assets/img/ton4.jpg" alt="" width="1920" height="1280" loading="lazy"></figure>
+          <figure aria-hidden="true"><img src="assets/img/valle02.jpg" alt="" width="1920" height="1280" loading="lazy"></figure>
+          <figure aria-hidden="true"><img src="assets/img/img9216.jpg" alt="" width="1920" height="1280" loading="lazy"></figure>
+          <figure aria-hidden="true"><img src="assets/img/foto03.jpg" alt="" width="1920" height="1279" loading="lazy"></figure>
+        </div>
+      </div>
+
+      <blockquote class="valley__quote">
+        <p data-split-words>«Nel calice i profumi della montagna, in ogni sorso l’anima del territorio.»</p>
+        <cite data-reveal>— il motto di famiglia, da sempre</cite>
+      </blockquote>
+
+      <div class="valley__grid">
+        <div class="valley__text">
+          <p class="valley__kicker" data-reveal>LA VAL DI CEMBRA</p>
+          <h2 class="valley__title" data-split-chars>CUCITA<br>A MANO</h2>
+          <p class="valley__copy" data-reveal>Terrazzamenti tenuti su da muretti a secco, vigne che si arrampicano verso le Dolomiti e baiti di pietra che spuntano tra i filari: piccoli ripari dove da generazioni si tira il fiato tra una vanga e l’altra. Dal 2019 tutto questo è Paesaggio Rurale Storico d’Italia.</p>
+          <p class="valley__copy" data-reveal>Noi, più semplicemente, lo chiamiamo casa.</p>
+        </div>
+        <div class="valley__polaroids">
+          <figure class="polaroid" data-parallax="-6">
+            <img src="assets/img/foto04.jpg" alt="Panorama dei vigneti terrazzati della valle" width="1920" height="1010" loading="lazy">
+            <figcaption>La valle, vista dai filari</figcaption>
+          </figure>
+          <figure class="polaroid" data-parallax="8">
+            <img src="assets/img/ton5.jpg" alt="Vigneto in pendenza con muretti a secco" width="1280" height="1920" loading="lazy">
+            <figcaption>Vigne in verticale</figcaption>
+          </figure>
+          <figure class="polaroid" data-parallax="-4">
+            <img src="assets/img/copertina.jpg" alt="Terrazzamenti vitati al sole" width="1920" height="1280" loading="lazy">
+            <figcaption>Muretti a secco, da secoli</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════ CTA ══════════ -->
+    <section class="cta" id="contatti">
+      <div class="cta__checker" aria-hidden="true"></div>
+      <div class="cta__card">
+        <h2 class="cta__title">
+          <span data-split-chars>Vieni a stappare</span>
+          <span class="cta__script">in valle!</span>
+        </h2>
+        <p class="cta__copy" data-reveal>Degustazioni in cantina, due chiacchiere tra i filari e bottiglie che poi non vorrai lasciare qui. Scrivici o chiama: rispondiamo noi, non un centralino.</p>
+        <div class="cta__actions">
+          <a class="btn btn--solid btn--big" href="mailto:info@cantinatoniolli.com">SCRIVICI UNA MAIL</a>
+          <a class="btn btn--ghost btn--big" href="tel:+393486950258">CHIAMA TOMASO</a>
+          <a class="btn btn--ghost btn--big" href="tel:+393337850060">CHIAMA STEFANO</a>
+        </div>
+        <p class="cta__fine" data-reveal>Località Cavade, 1 — 38034 Cembra Lisignago (TN)</p>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ══════════ FOOTER ══════════ -->
+  <footer class="footer">
+    <div class="marquee marquee--footer" data-marquee-speed="1" aria-hidden="true">
+      <div class="marquee__track">
+        <span class="footer-set">
+          <span class="footer-word">TONIOLLI</span>
+          <span class="bottle-item bottle-item--muller"><img src="assets/img/bott-muller.png" alt="" width="606" height="1500" loading="lazy"><span class="bottle-item__name">MÜLLER THURGAU</span></span>
+          <span class="footer-word">TONIOLLI</span>
+          <span class="bottle-item bottle-item--schiava"><img src="assets/img/bott-schiava.png" alt="" width="606" height="1500" loading="lazy"><span class="bottle-item__name">SCHIAVA</span></span>
+          <span class="footer-word">TONIOLLI</span>
+          <span class="bottle-item bottle-item--pinot"><img src="assets/img/bott-pinotnero.png" alt="" width="606" height="1500" loading="lazy"><span class="bottle-item__name">PINOT NERO</span></span>
+          <span class="footer-word">TONIOLLI</span>
+          <span class="bottle-item bottle-item--trentodoc"><img src="assets/img/bott-trentodoc.png" alt="" width="606" height="1500" loading="lazy"><span class="bottle-item__name">TRENTODOC</span></span>
+        </span>
+        <span class="footer-set">
+          <span class="footer-word">TONIOLLI</span>
+          <span class="bottle-item bottle-item--muller"><img src="assets/img/bott-muller.png" alt="" width="606" height="1500" loading="lazy"><span class="bottle-item__name">MÜLLER THURGAU</span></span>
+          <span class="footer-word">TONIOLLI</span>
+          <span class="bottle-item bottle-item--schiava"><img src="assets/img/bott-schiava.png" alt="" width="606" height="1500" loading="lazy"><span class="bottle-item__name">SCHIAVA</span></span>
+          <span class="footer-word">TONIOLLI</span>
+          <span class="bottle-item bottle-item--pinot"><img src="assets/img/bott-pinotnero.png" alt="" width="606" height="1500" loading="lazy"><span class="bottle-item__name">PINOT NERO</span></span>
+          <span class="footer-word">TONIOLLI</span>
+          <span class="bottle-item bottle-item--trentodoc"><img src="assets/img/bott-trentodoc.png" alt="" width="606" height="1500" loading="lazy"><span class="bottle-item__name">TRENTODOC</span></span>
+        </span>
+      </div>
+    </div>
+    <div class="footer__grid">
+      <div class="footer__col">
+        <img class="footer__logo" src="assets/img/logo-toniolli.png" alt="Logo Cantina Toniolli" width="1000" height="333" loading="lazy">
+        <p>Toniolli RTS Società Agricola<br>Località Cavade, 1<br>38034 Cembra Lisignago (TN)</p>
+      </div>
+      <div class="footer__col">
+        <p class="footer__label">PARLA CON NOI</p>
+        <p><a href="mailto:info@cantinatoniolli.com">info@cantinatoniolli.com</a><br>
+        Tomaso — <a href="tel:+393486950258">348 695 0258</a><br>
+        Stefano — <a href="tel:+393337850060">333 785 0060</a></p>
+      </div>
+      <div class="footer__col">
+        <p class="footer__label">SEGUICI</p>
+        <p><a href="https://www.instagram.com/cantina_toniolli/" target="_blank" rel="noopener">Instagram</a></p>
+        <p class="footer__badge">CONCEPT · DEMO NON UFFICIALE</p>
+      </div>
+    </div>
+    <p class="footer__fine">Concept di design a scopo dimostrativo, non commissionato. Fotografie e marchio appartengono a Cantina Toniolli. Bere responsabilmente.</p>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollToPlugin.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

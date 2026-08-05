@@ -1,0 +1,11 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "toniolli-2",
+      "runtimeExecutable": "python3",
+      "runtimeArgs": ["-m", "http.server", "8036", "--directory", "/Users/lucas/toniolli-2"],
+      "port": 8036
+    }
+  ]
+}
